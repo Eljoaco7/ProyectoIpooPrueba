@@ -1,6 +1,5 @@
 package Pruebita;
 import javax.swing.*;
-
 import java.awt.*;
 import java.awt.event.*;
 
@@ -76,17 +75,15 @@ public class GUIPincel extends JFrame{
         OyenteMatriz oyenteM = new OyenteMatriz();
         for(int i = 0; i < filas; i++){
             for(int j = 0; j < columnas; j++){
+
+                // Se crea cada boton, se establece su color de fondo, se habilita y se registra el oyente.
+
                 botonMatriz[i][j] = new JButton();
                 botonMatriz[i][j].setBackground(Color.WHITE);
-                botonMatriz[i][j].setEnabled(true);
-               
-               
-                
-
-                
+                botonMatriz[i][j].setEnabled(true);                
                 botonMatriz[i][j].addActionListener(oyenteM);
 
-               // Añado
+               // Se inserta cada boton en el panel de la matriz
                
                 panelMatriz.add(botonMatriz[i][j]);
             }
@@ -147,8 +144,7 @@ public class GUIPincel extends JFrame{
         panelMenu.add(panelContainerControlColor, BorderLayout.CENTER);
         panelMenu.add(panelContainerBoton, BorderLayout.SOUTH);
     }
-    
-    // Prueba
+
     
     private class OyenteMatriz implements ActionListener{
         public void actionPerformed(ActionEvent e){
@@ -198,9 +194,9 @@ public class GUIPincel extends JFrame{
             String textoVerde = verde.getText(); 
             String textoAzul = azul.getText();
 
-            //Si son digitos, los convierte de String a int, sino envia el mensaje de error
+            //Si el texto es un entero positivo, los convierte de String a int, sino envia el mensaje de error
 
-            if(textoRojo.matches("\\d{1,9}") && textoVerde.matches("\\d{1,9}") && textoAzul.matches("\\d{1,9}")){
+            if(textoRojo.matches("\\d+") && textoVerde.matches("\\d+") && textoAzul.matches("\\d+")){
                 int r = Integer.parseInt(textoRojo);
                 int v = Integer.parseInt(textoVerde);
                 int a = Integer.parseInt(textoAzul);
@@ -208,7 +204,7 @@ public class GUIPincel extends JFrame{
                 //Si los valores ingresados entran en el rango valido, se guarda el color y se actualiza el visor
                 //Sino, se envia el mensaje de error
 
-                if(r>=0 && r<=255 && v>=0 && v<=255 && a>=0 && a<=255){
+                if(r<=255 && v<=255 && a<=255){
                     nuevoColor = new ColorRGB(r,v,a);
                     panelControlColor.setBackground(new Color(r,v,a));
                 } else {
@@ -217,7 +213,6 @@ public class GUIPincel extends JFrame{
             } else{
                 mostrarError();
             }
-
         }
         
         //Metodo auxiliar que envia el mensaje de error y restaura los valores de los campos de texto
@@ -236,7 +231,7 @@ public class GUIPincel extends JFrame{
             int columnas = matriz.cantColumnas();
 
             //Si la casilla es seleccionada, se deshabilitan los botones de la matriz y se muestra el RGB de cada color
-            //Sino, se habilitan los botones y se limpia el texto de cada casilla
+            //Si no lo está, se habilitan los botones y se limpia el texto de cada casilla
 
             if(consultar.isSelected()){
                 for(int f = 0; f<filas;f++)
