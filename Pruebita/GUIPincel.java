@@ -80,7 +80,9 @@ public class GUIPincel extends JFrame{
 
                 botonMatriz[i][j] = new JButton();
                 botonMatriz[i][j].setBackground(Color.WHITE);
-                botonMatriz[i][j].setEnabled(true);                
+                botonMatriz[i][j].setEnabled(true);     
+                botonMatriz[i][j].setMargin(new Insets(0, 0, 0, 0)); 
+                botonMatriz[i][j].setFont(new Font("Arial", Font.BOLD, 9));
                 botonMatriz[i][j].addActionListener(oyenteM);
 
                // Se inserta cada boton en el panel de la matriz
@@ -194,9 +196,9 @@ public class GUIPincel extends JFrame{
             String textoVerde = verde.getText(); 
             String textoAzul = azul.getText();
 
-            //Si el texto es un entero positivo, los convierte de String a int, sino envia el mensaje de error
+            //Si el texto es un entero positivo (de 1 a 9 digitos), los convierte de String a int, sino envia el mensaje de error
 
-            if(textoRojo.matches("\\d+") && textoVerde.matches("\\d+") && textoAzul.matches("\\d+")){
+            if(textoRojo.matches("\\d{1,9}") && textoVerde.matches("\\d{1,9}") && textoAzul.matches("\\d{1,9}")){
                 int r = Integer.parseInt(textoRojo);
                 int v = Integer.parseInt(textoVerde);
                 int a = Integer.parseInt(textoAzul);
